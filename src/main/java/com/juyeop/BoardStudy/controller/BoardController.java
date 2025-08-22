@@ -1,0 +1,43 @@
+package com.juyeop.BoardStudy.controller;
+
+import com.juyeop.BoardStudy.dto.board.AddBoardReqDto;
+import com.juyeop.BoardStudy.dto.board.UpdateBoardReqDto;
+import com.juyeop.BoardStudy.security.model.PrincipalUser;
+import com.juyeop.BoardStudy.service.BoardService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/board")
+public class BoardController {
+
+    @Autowired
+    private BoardService boardService;
+
+    @PostMapping("/add")
+    public ResponseEntity<?> addBoard(@RequestBody AddBoardReqDto addBoardReqDto, @AuthenticationPrincipal PrincipalUser principalUser) {
+        return ResponseEntity.ok(boardService.addBoard(addBoardReqDto, principalUser));
+    }
+
+    @GetMapping("/{boardId}")
+    public ResponseEntity<?> getBoardByBoardId(@PathVariable Integer boardId) {
+        return ResponseEntity.ok(boardService.getBoardByBoardId(boardId));
+    }
+
+    @GetMapping("/list")
+    public ResponseEntity<?> getBoardList() {
+        return ResponseEntity.ok(boardService.getBoardList());
+    }
+
+    @PostMapping("/remove/{boardId}")
+    public ResponseEntity<?> removeBoardByBoardId(@PathVariable Integer boardId, @AuthenticationPrincipal PrincipalUser principalUser) {
+        return ResponseEntity.ok(boardService.removeBoardByBoardId(boardId, principalUser));
+    }
+
+    @PostMapping("/update")
+    public ResponseEntity<?> updateBoardByBoardId(@RequestBody UpdateBoardReqDto updateBoardReqDto) {
+        return ResponseEntity.ok(boardService.updateBoardByBoardId(updateBoardReqDto));
+    }
+}
